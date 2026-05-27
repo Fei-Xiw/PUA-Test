@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>被PUA了没？职场操控诊断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── 紫色调设计系统 ── */
+:root{
+  --bg:#F5F3FF;
+  --ink:#1E1348;
+  --muted:#7A72A8;
+  --card:#FFFFFF;
+  --border:rgba(91,68,210,.12);
+  --border-mid:rgba(91,68,210,.22);
+  --sel:#EDE9FF;
+  --p50:#F5F3FF;
+  --p100:#EDE9FF;
+  --p200:#D4CCFF;
+  --p400:#8B7FE8;
+  --p600:#5B44D2;
+  --p800:#2D1FA8;
+  --p900:#1E1348;
+  --green:#1A7A4A;
+  --green-bg:#EAFAF2;
+  --amber:#7A4A10;
+  --amber-bg:#FFF4E0;
+  --rose:#8B1A1A;
+  --rose-bg:#FFF0F0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Serif SC',serif;min-height:100vh;}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;}
+.screen{display:none;}.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeUp .3s ease both;}
+
+/* ── HOME ── */
+.home-top{padding:56px 0 40px;text-align:center;}
+.home-label{font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);letter-spacing:.12em;margin-bottom:20px;}
+.home-title{font-size:clamp(44px,12vw,70px);font-weight:900;line-height:.88;letter-spacing:-.02em;margin-bottom:16px;}
+.home-title .hl{display:block;color:var(--p600);}
+.home-sub{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 36px;max-width:320px;margin-left:auto;margin-right:auto;}
+.home-steps{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:36px;}
+.home-step{display:flex;flex-direction:column;align-items:center;gap:8px;width:90px;}
+.hs-num{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--p400);color:var(--p600);font-family:'Space Mono',monospace;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--p50);}
+.hs-text{font-size:11px;color:var(--muted);line-height:1.4;text-align:center;}
+.hs-line{width:28px;height:1px;background:var(--p200);margin-bottom:20px;flex-shrink:0;}
+.start-btn{display:block;width:100%;background:var(--p600);color:#fff;border:none;padding:18px;font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;cursor:pointer;border-radius:14px;position:relative;overflow:hidden;transition:transform .15s,background .2s;letter-spacing:.04em;}
+.start-btn::after{content:'→';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:20px;}
+.start-btn:hover{transform:translateY(-2px);background:var(--p800);}
+.home-note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px;font-family:'Space Mono',monospace;}
+
+/* ── QUIZ ── */
+.quiz-hd{padding:26px 0 12px;display:flex;align-items:center;justify-content:space-between;}
+.quiz-logo{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--muted);}
+.q-num{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);}
+.prog-track{height:4px;background:var(--p100);margin-bottom:24px;border-radius:4px;}
+.prog-fill{height:100%;background:var(--p600);border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.q-scene{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:10px;display:flex;align-items:flex-start;gap:6px;}
+.q-scene::before{content:'//';flex-shrink:0;}
+.q-text{font-size:17px;font-weight:700;line-height:1.45;margin-bottom:16px;letter-spacing:-.01em;}
+.q-text .qt{color:var(--p600);display:block;padding-left:12px;border-left:3px solid var(--p400);margin:8px 0;font-style:italic;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{background:var(--card);border:1px solid var(--border);padding:13px 16px;font-family:'Noto Serif SC',serif;font-size:13.5px;color:var(--ink);line-height:1.5;cursor:pointer;text-align:left;transition:all .15s;border-radius:12px;}
+.opt:hover{border-color:var(--p400);background:var(--p50);transform:translateX(3px);}
+.opt.sel{border-color:var(--p600);background:var(--sel);border-width:1.5px;color:var(--p800);}
+.quiz-nav{display:flex;align-items:center;margin-top:20px;padding-bottom:36px;}
+.nav-back{background:none;border:none;color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;cursor:pointer;padding:8px 0;}
+.nav-back:hover{color:var(--ink);}
+
+/* ── RESULT ── */
+.result-wrap{padding:36px 0 20px;}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0;}
+.r-eyebrow{font-family:'Space Mono',monospace;font-size:10px;color:var(--p400);letter-spacing:.15em;margin-bottom:12px;}
+
+/* 诊断一 */
+.verdict-block{padding-bottom:4px;}
+.verdict-yn{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:8px;}
+.verdict-yn.yes{color:var(--rose);}
+.verdict-yn.maybe{color:var(--amber);}
+.verdict-yn.no{color:var(--green);}
+.verdict-sentence{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:14px;}
+.verdict-confirm{font-size:13.5px;line-height:1.8;color:var(--ink);padding:14px 16px;border-radius:12px;margin-bottom:10px;}
+.verdict-confirm.yes-bg{background:#FFF0F0;border-left:3px solid var(--rose);}
+.verdict-confirm.maybe-bg{background:var(--amber-bg);border-left:3px solid var(--amber);}
+.verdict-confirm.no-bg{background:var(--green-bg);border-left:3px solid var(--green);}
+.conf-row{display:flex;align-items:center;gap:10px;margin:10px 0 0;}
+.conf-lbl{font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);width:52px;flex-shrink:0;}
+.conf-track{flex:1;height:7px;background:var(--p100);border-radius:6px;overflow:hidden;}
+.conf-fill{height:100%;border-radius:6px;transition:width .8s ease;}
+.conf-pct{font-size:12px;font-family:'Space Mono',monospace;font-weight:700;width:36px;text-align:right;color:var(--p600);}
+
+/* 诊断二 共鸣块 */
+.resonance-block{margin-bottom:14px;padding:20px 20px 16px;background:var(--p100);border-radius:14px;border:1px solid var(--p200);}
+.res-quote{font-size:18px;font-weight:700;line-height:1.45;color:var(--p800);margin-bottom:8px;letter-spacing:-.01em;}
+.res-sub{font-size:11px;font-family:'Space Mono',monospace;color:var(--p400);letter-spacing:.06em;}
+
+/* 行为卡片 */
+.behaviors-grid{display:flex;flex-direction:column;gap:8px;}
+.bh-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;}
+.bh-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.bh-text{flex:1;}
+.bh-name{font-size:13px;font-weight:700;margin-bottom:3px;}
+.bh-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+.bh-level{font-size:10px;font-family:'Space Mono',monospace;margin-top:4px;}
+
+/* 诊断三 意图卡——不再用深色，改紫色浅卡 */
+.intent-card{background:var(--p100);border:1px solid var(--p200);border-radius:14px;padding:18px 20px;}
+.intent-eyebrow{font-family:'Space Mono',monospace;font-size:10px;color:var(--p400);margin-bottom:8px;letter-spacing:.12em;}
+.intent-main{font-size:14px;line-height:1.75;color:var(--ink);margin-bottom:14px;}
+.intent-mechs{display:flex;flex-direction:column;gap:7px;}
+.intent-mech{font-size:12px;color:var(--p800);padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--p200);line-height:1.5;}
+
+/* 状态块 */
+.state-q{font-size:15px;font-weight:700;line-height:1.4;color:var(--p600);margin-bottom:14px;letter-spacing:-.01em;}
+.sb-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.sb-lbl{font-size:11px;color:var(--muted);width:64px;flex-shrink:0;}
+.sb-track{flex:1;height:5px;background:var(--p100);border-radius:4px;overflow:hidden;}
+.sb-fill{height:100%;border-radius:4px;}
+.sb-pct{font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);width:30px;text-align:right;}
+
+/* 象限 */
+.quad-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+
+/* 应对策略 */
+.coping-grid{display:flex;flex-direction:column;gap:8px;}
+.coping-item{padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;}
+.coping-title{font-size:12px;font-weight:700;color:var(--p600);margin-bottom:4px;}
+.coping-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+
+/* 分享卡片——紫色浅底 */
+.share-card-v5{background:var(--p800);color:#fff;padding:22px;border-radius:16px;margin-bottom:12px;}
+.scard-typelbl{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.45);margin-bottom:5px;letter-spacing:.1em;}
+.scard-name{font-size:24px;font-weight:900;letter-spacing:-.02em;margin-bottom:3px;}
+.scard-code{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.4);margin-bottom:12px;}
+.scard-quote{font-size:13px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:14px;padding-left:10px;border-left:2px solid rgba(255,255,255,.25);}
+.scard-stats{display:flex;gap:16px;}
+.scard-stat{font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,255,255,.45);}
+.scard-stat span{display:block;font-size:17px;font-weight:700;color:#fff;font-family:'Noto Serif SC',serif;}
+.scard-footer{font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,.3);margin-top:12px;}
+
+/* 科学依据 + 免责 */
+.science-block{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:10px;}
+.sci-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px;}
+.sci-ref{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.sci-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--p400);width:18px;flex-shrink:0;margin-top:2px;}
+.sci-text{font-size:12px;color:var(--muted);line-height:1.6;}
+.sci-text strong{color:var(--ink);font-weight:500;}
+.disclaimer-block{background:var(--amber-bg);border:1px solid rgba(122,74,16,.2);border-radius:14px;padding:16px 18px;margin-bottom:10px;}
+.disc-title{font-size:12px;font-weight:700;color:var(--amber);margin-bottom:8px;font-family:'Space Mono',monospace;letter-spacing:.06em;}
+.disc-text{font-size:12px;color:var(--amber);line-height:1.7;}
+
+/* 按튼 */
+.action-btn{display:block;width:100%;padding:13px;border:1px solid var(--border-mid);background:none;color:var(--muted);font-family:'Space Mono',monospace;font-size:12px;cursor:pointer;border-radius:10px;margin-bottom:8px;transition:all .15s;text-align:center;}
+.action-btn:hover{border-color:var(--p600);color:var(--p600);}
+.action-btn.pa{background:var(--p600);color:#fff;border-color:var(--p600);}
+.action-btn.pa:hover{background:var(--p800);border-color:var(--p800);}
+.footer-note{font-size:10px;color:var(--muted);text-align:center;font-family:'Space Mono',monospace;padding:16px 0 32px;line-height:1.65;}
+
+/* ── PAYWALL ── */
+.paywall-wrap{position:relative;margin-bottom:0;}
+.paywall-preview{filter:blur(3px);pointer-events:none;user-select:none;opacity:.55;max-height:220px;overflow:hidden;}
+.paywall-gate{background:linear-gradient(to bottom,rgba(245,243,255,0) 0%,rgba(245,243,255,.97) 40%,#F5F3FF 100%);position:absolute;bottom:0;left:0;right:0;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:0;}
+.pw-inner{width:100%;text-align:center;}
+.pw-lock{font-size:22px;margin-bottom:8px;}
+.pw-title{font-size:17px;font-weight:700;color:var(--p900);margin-bottom:5px;letter-spacing:-.01em;}
+.pw-sub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5;}
+.pw-items{display:flex;flex-direction:column;gap:5px;margin-bottom:18px;text-align:left;padding:0 8px;}
+.pw-item{font-size:12px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;}
+.pw-item::before{content:'✓';color:var(--p600);font-weight:700;flex-shrink:0;}
+.pw-btn{display:block;width:100%;padding:16px;background:var(--p600);color:#fff;border:none;border-radius:14px;font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.02em;position:relative;transition:background .2s,transform .15s;}
+.pw-btn:hover{background:var(--p800);transform:translateY(-1px);}
+.pw-price{font-size:12px;font-family:'Space Mono',monospace;opacity:.75;margin-top:3px;}
+.pw-note{font-size:10px;color:var(--muted);margin-top:10px;font-family:'Space Mono',monospace;}
+
+/* 已解锁状态下的应对策略卡片 */
+.coping-unlocked{display:none;}
+.coping-item{padding:14px 15px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;}
+.coping-num{font-size:10px;font-family:'Space Mono',monospace;color:var(--p400);margin-bottom:5px;letter-spacing:.08em;}
+.coping-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.coping-d{font-size:12.5px;color:var(--muted);line-height:1.65;}
+.trap-item{padding:12px 14px;background:var(--p50);border:1px solid var(--p200);border-radius:10px;margin-bottom:7px;}
+.trap-t{font-size:12px;font-weight:700;color:var(--p800);margin-bottom:3px;}
+.trap-d{font-size:12px;color:var(--muted);line-height:1.55;}
+.script-item{padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;}
+.script-scene{font-size:10px;font-family:'Space Mono',monospace;color:var(--p400);margin-bottom:6px;letter-spacing:.05em;}
+.script-text{font-size:13px;color:var(--ink);line-height:1.6;font-style:italic;padding-left:10px;border-left:2px solid var(--p200);}
+.exit-item{padding:12px 14px;border-radius:10px;margin-bottom:7px;}
+.exit-now{background:#EFF8FF;border:1px solid #B8D9F5;}
+.exit-long{background:var(--p100);border:1px solid var(--p200);}
+.exit-lbl{font-size:10px;font-family:'Space Mono',monospace;font-weight:700;margin-bottom:5px;letter-spacing:.06em;}
+.exit-now .exit-lbl{color:#1D5F8A;}
+.exit-long .exit-lbl{color:var(--p600);}
+.exit-d{font-size:12.5px;line-height:1.6;color:var(--ink);}
+
+/* ── CTA 报告入口 ── */
+.cta-block{background:var(--card);border:1px solid var(--border-mid);border-radius:16px;padding:20px;}
+.cta-title{font-size:17px;font-weight:700;color:var(--p900);margin-bottom:6px;}
+.cta-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.cta-items{display:flex;flex-direction:column;gap:5px;margin-bottom:18px;}
+.cta-item{font-size:12px;color:var(--ink);padding-left:14px;position:relative;line-height:1.55;}
+.cta-item::before{content:'·';position:absolute;left:0;color:var(--p400);}
+.cta-btns{display:flex;flex-direction:column;gap:8px;}
+.cta-btn-main{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--p600);color:#fff;border:none;padding:14px 18px;font-family:'Noto Serif SC',serif;font-size:14px;font-weight:700;cursor:pointer;border-radius:12px;transition:background .2s;}
+.cta-btn-main:hover{background:var(--p800);}
+.cta-price{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;opacity:.9;}
+.cta-btn-sub{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;color:var(--p600);border:1px solid var(--p200);padding:12px 18px;font-family:'Noto Serif SC',serif;font-size:13px;font-weight:500;cursor:pointer;border-radius:12px;transition:all .2s;}
+.cta-btn-sub:hover{background:var(--p50);border-color:var(--p400);}
+.cta-price-sub{font-family:'Space Mono',monospace;font-size:13px;color:var(--muted);}
+.cta-note{font-size:10px;color:var(--muted);margin-top:10px;text-align:center;font-family:'Space Mono',monospace;}
+
+/* ── 移除旧的付费墙相关样式（保留变量但不用） ── */
+.paywall-wrap{display:none !important;}
+
+.email-collect{margin-top:14px;}
+.email-collect input{width:100%;padding:11px 14px;border:1px solid var(--border-mid);border-radius:10px;font-family:'Noto Serif SC',serif;font-size:13px;color:var(--ink);background:var(--card);outline:none;box-sizing:border-box;}
+.email-collect input:focus{border-color:var(--p400);}
+.email-collect input::placeholder{color:var(--muted);}
+.email-note{font-size:10px;color:var(--muted);margin-top:6px;font-family:'Space Mono',monospace;}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="screen active" id="s-home">
+<div class="wrap">
+  <div class="home-top">
+
+    <div class="home-label">职场关系自查</div>
+    <h1 class="home-title">被<span class="hl">PUA了</span>没？</h1>
+    <p class="home-sub">有时候说不清楚哪里不对，只是感觉很累。<br>42道真实情景题，帮你看清这段关系里发生了什么。</p>
+
+    <div class="home-steps">
+      <div class="home-step">
+        <div class="hs-num">1</div>
+        <div class="hs-text">回答42道职场情景题</div>
+      </div>
+      <div class="hs-line"></div>
+      <div class="home-step">
+        <div class="hs-num">2</div>
+        <div class="hs-text">获得你的诊断结果</div>
+      </div>
+      <div class="hs-line"></div>
+      <div class="home-step">
+        <div class="hs-num">3</div>
+        <div class="hs-text">解锁针对性应对策略</div>
+      </div>
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">开始</button>
+    <p class="home-note">约6分钟 · 无需注册 · 仅供娱乐参考</p>
+
+  </div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="s-quiz">
+<div class="wrap">
+  <div class="quiz-hd">
+    <div class="quiz-logo">被PUA了没</div>
+    <div class="q-num" id="q-num">1 / 42</div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+  <div class="q-scene" id="q-scene"></div>
+  <div class="q-text" id="q-text"></div>
+  <div class="opts" id="opts"></div>
+  <div class="quiz-nav">
+    <button class="nav-back" onclick="prevQ()">← 上一题</button>
+  </div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="s-result">
+<div class="wrap">
+<div class="result-wrap">
+
+  <!-- 诊断一 -->
+  <div class="verdict-block">
+    <div class="r-eyebrow">// 诊断一 · 有没有被PUA</div>
+    <div class="verdict-yn" id="v-yn"></div>
+    <div class="verdict-sentence" id="v-sentence"></div>
+    <div id="v-confirm"></div>
+    <div class="conf-row">
+      <div class="conf-lbl">置信度</div>
+      <div class="conf-track"><div class="conf-fill" id="v-conf-fill" style="width:0%"></div></div>
+      <div class="conf-pct" id="v-conf-pct"></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 诊断二：共鸣 + 行为维度 -->
+  <div>
+    <div class="r-eyebrow">// 诊断二 · 他具体在对你做什么</div>
+    <div class="resonance-block" id="resonance-block"></div>
+    <div class="behaviors-grid" id="behaviors-grid"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 诊断三：意图 -->
+  <div>
+    <div class="r-eyebrow">// 诊断三 · 他想从这段关系里得到什么</div>
+    <div class="intent-card" id="intent-card"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 你现在的状态 -->
+  <div>
+    <div class="r-eyebrow">// 你现在的状态</div>
+    <div class="state-q" id="state-q"></div>
+    <div id="state-bars"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 象限位置 -->
+  <div>
+    <div class="r-eyebrow">// 这种类型在9种里的位置</div>
+    <div class="quad-wrap" style="margin-top:8px;">
+      <svg width="100%" viewBox="0 0 460 300" id="quad-svg"></svg>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 分享卡 -->
+  <div>
+    <div class="r-eyebrow">// 你的结果</div>
+    <div class="share-card-v5" id="share-card"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 科学依据 -->
+  <div>
+    <div class="r-eyebrow">// 关于这个测试</div>
+    <div class="science-block">
+      <div class="sci-title">参考的研究框架</div>
+      <div class="sci-ref">
+        <div class="sci-num">01</div>
+        <div class="sci-text"><strong>职场煤气灯量表（GWQ / GWS）</strong> — Frontiers in Psychology 2023 及 Journal of Workplace Behavioral Health 2025 发布的两份经过验证的量表，识别上级对下属的系统性现实扭曲行为，包含「贬低」与「情感伤害」两个维度，本测试的情绪压制和自我怀疑维度参考了此框架。</div>
+      </div>
+      <div class="sci-ref">
+        <div class="sci-num">02</div>
+        <div class="sci-text"><strong>辱虐性督导（Abusive Supervision）</strong> — Tepper（2000）提出的概念，指上级持续展示敌意言语与非言语行为，已在大量组织行为学研究中证实与员工焦虑、离职意向正相关。</div>
+      </div>
+      <div class="sci-ref">
+        <div class="sci-num">03</div>
+        <div class="sci-text"><strong>Buss 操控行为分类（1987）</strong> — 12种人际操控策略分类，包括沉默对待、强迫、情感勒索、责任施压等，本测试9种类型的分类体系在此基础上结合了职场情境延伸。</div>
+      </div>
+      <div class="sci-ref">
+        <div class="sci-num">04</div>
+        <div class="sci-text"><strong>Dark Triad（暗黑三角人格）</strong> — 自恋、马基雅维利主义、精神病态三种人格特质在领导层的集中表现，与功劳剥夺、替罪羊化、分化统治等行为显著相关（Jonason et al., 2012）。</div>
+      </div>
+      <div class="sci-ref">
+        <div class="sci-num">05</div>
+        <div class="sci-text"><strong>信息缺口理论（Loewenstein, 1994）</strong> — 好奇心源于感知到自己的知识存在缺口，被操控者最迫切需要确认的不是类型，而是「这是真的在发生吗」——本测试的三段式结构基于此逻辑设计。</div>
+      </div>
+    </div>
+
+    <div class="disclaimer-block">
+      <div class="disc-title">⚠ 重要说明 · 请在使用前阅读</div>
+      <div class="disc-text">
+        本测试为<strong>娱乐性自我观察工具</strong>，不构成任何形式的心理学诊断、临床评估或法律证据。测试结果仅供个人参考，不能替代专业心理咨询师、心理医生或劳动法律顾问的专业意见。<br><br>
+        如果你正在经历严重的职场心理困扰、情绪低落或影响日常生活的心理状态，请寻求专业人士的帮助。心理援助热线：<strong>400-161-9995</strong>（全国，24小时）
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 应对策略：无付费墙，内容完整显示 -->
+  <div id="coping-section" class="reveal-section" style="opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;">
+    <div class="r-eyebrow">// 针对你的类型，你可以做什么</div>
+    <div id="coping-unlocked" style="display:block;"></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 完整报告入口（最后） -->
+  <div class="report-cta reveal-section" id="report-cta" style="opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;">
+    <div class="r-eyebrow">// 想深入了解</div>
+    <div class="cta-block">
+      <div class="cta-title">这份报告写给你</div>
+      <div class="cta-desc">10页专属内容，包含完整的陷阱分析、话术库、三个专属练习，以及离开前后的阶段行动指南。</div>
+      <div class="cta-items">
+        <div class="cta-item">你为什么会被这种类型选中</div>
+        <div class="cta-item">他的心理画像：他需要什么，他怕什么</div>
+        <div class="cta-item">20个真实场景的应对话术</div>
+        <div class="cta-item">三个专属练习，重建被损耗的部分</div>
+      </div>
+      <div class="cta-btns">
+        <button class="cta-btn-main" id="btn-single" onclick="goToPay('single')">
+          获取「<span id="cta-typename"></span>」完整报告
+          <span class="cta-price">¥19.9</span>
+        </button>
+        <button class="cta-btn-sub" onclick="goToPay('bundle')">
+          获取全套9种报告
+          <span class="cta-price-sub">¥69</span>
+        </button>
+      </div>
+      <div class="email-collect">
+        <input type="email" id="email-input" placeholder="输入你的邮箱，获取专属应对策略" />
+        <div class="email-note">报告将发送到你的邮箱</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;padding-bottom:12px;">
+    <button class="action-btn" onclick="restart()">重新诊断</button>
+  </div>
+
+  <div class="footer-note">被PUA了没？· 职场关系健康自查 · 2026<br>仅供娱乐参考，不构成专业心理学诊断</div>
+</div>
+</div>
+</div>
+
+<script>
+const Qs=[
+{tp:"verbal",scene:"你刚入职一个月，提交了第一份完整报告",q:"领导看完后说：",quote:true,
+ opts:["'不错，这几处细节可以打磨一下'","'你们学校出来的，也就这水平'","'这点东西做了多久？效率有点问题'","'先放着，我抽空看看'（三天没有任何反馈）"],
+ scores:[0,3,3,1],dims:["e","e","e","i"],types:["MPT","VBC","VBC","SHT"]},
+{tp:"feel",scene:"领导第一次当着全组的面指出你的一个错误",q:"事后你的感受是：",quote:false,
+ opts:["'确实是我的问题，知道了下次改'","'又生气又委屈，但不知道能对谁说'","'很尴尬，为什么要当众说？实在很难受'","'说不清，就是莫名地觉得自己很差'"],
+ scores:[0,2,2,3],dims:["e","e","e","d"],types:["MPT","VBC","VBC","VBC"]},
+{tp:"verbal",scene:"你在周会上提出一个新想法",q:"领导的回应是：",quote:true,
+ opts:["认真讨论可行性，提出具体问题","'你才来多久，这种事有经验再说'","'这个想法嘛……（叹气）思路还是太浅了'","把问题抛给其他人，不正面回应你"],
+ scores:[0,3,2,1],dims:["b","d","e","i"],types:["MPT","VBC","VBC","SHT"]},
+{tp:"behavior",scene:"你准时完成了一个紧急任务，质量也不错",q:"领导的后续行动是：",quote:false,
+ opts:["给你道谢，说'辛苦了'","没有任何回应，就像没发生过","立刻再发来下一个同等紧急的任务","在跟上级汇报时说'我们团队'完成了（没有提你）"],
+ scores:[0,1,1,2],dims:["c","c","b","c"],types:["MPT","SHT","ATX","SHT"]},
+{tp:"verbal",scene:"你犯了一个小失误，领导知道了",q:"他在公开场合的反应是：",quote:true,
+ opts:["私下单独和你说，提出改进建议","在工作群里点名'某某的这个问题'","当着其他同事的面详细复盘你的失误过程","把这件事记在心里，之后每次出问题都提起"],
+ scores:[0,2,3,2],dims:["e","e","e","d"],types:["MPT","VBC","VBC","SGM"]},
+{tp:"feel",scene:"你发现自己开始在发言前下意识观察领导的表情",q:"你意识到这个习惯是因为：",quote:false,
+ opts:["领导很忙，看好时机发言是职场常识","'说错过一次之后，不太确定他的想法了'","不知道，就是慢慢养成了，说不清原因","'怕被当场否定，有点紧张'"],
+ scores:[0,1,2,3],dims:["i","d","d","e"],types:["MPT","ATX","VBC","VBC"]},
+{tp:"verbal",scene:"你周末没有回复工作微信",q:"周一领导对你说：",quote:true,
+ opts:["没有提这件事","'有急事你要保持可联系，这是职场基本素养'","'你是觉得周末就可以不管工作了？'","没说什么，但你明显感觉到了他的冷淡"],
+ scores:[0,2,3,1],dims:["b","b","b","i"],types:["MPT","ATX","ATX","SHT"]},
+{tp:"behavior",scene:"你提出希望参加一个行业培训",q:"领导怎么处理的：",quote:false,
+ opts:["爽快支持，帮你申请经费","口头同意，但一直不推进审批","说'以后再说'，然后第二天给你加了新任务","'你觉得你现在的水平适合去那种培训吗？'"],
+ scores:[0,2,2,3],dims:["b","b","b","d"],types:["MPT","ATX","ATX","VBC"]},
+{tp:"verbal",scene:"你主导的项目获得了客户表扬",q:"领导向上级汇报时说：",quote:true,
+ opts:["明确提及了你的贡献","'我们团队做了一个不错的项目'（无个人归属）","以第一视角叙述，仿佛是他亲手操盘的","'运气成分挺大的，别飘，继续努力'"],
+ scores:[0,1,3,2],dims:["c","c","c","d"],types:["MPT","SHT","SHT","VBC"]},
+{tp:"feel",scene:"你再次做出好成果，但领导在公开场合没有提你",q:"你心里怎么想：",quote:false,
+ opts:["'没被提到很正常，团队成果嘛'","'有点失落，但可能是我想太多了'","'开始怀疑做这些到底有没有意义'","'已经麻了，反正名字永远不会出现'"],
+ scores:[0,1,2,3],dims:["c","c","c","c"],types:["MPT","SHT","SHT","SHT"]},
+{tp:"verbal",scene:"你坦诚说某个安排让你压力很大",q:"领导回应：",quote:true,
+ opts:["'说说看，我们看看怎么调整'","'成长一定是伴随着痛苦的，你痛苦说明在成长'","'职场哪有不难的，大家都这样，你要适应'","'你觉得你在这里有资格谈条件吗？'"],
+ scores:[0,1,2,3],dims:["e","e","e","e"],types:["MPT","EMB","VBC","VBC"]},
+{tp:"behavior",scene:"团队出了一个来自决策层的重大失误",q:"领导是怎么处理的：",quote:false,
+ opts:["公开承担责任，拉着团队一起复盘","把锅分散给'执行层'，用'大家都有责任'带过","复盘会重点聚焦你负责的那个细节","私下告诉你'就是你的问题'，公开说'大家共同承担'"],
+ scores:[0,1,3,3],dims:["c","c","c","c"],types:["MPT","SGM","SGM","SGM"]},
+{tp:"verbal",scene:"你表现出色，有其他部门来邀请你合作",q:"领导知道后对你说：",quote:true,
+ opts:["'好事，去吧，有什么需要我协调的'","'先把手头工作做完再说'","'你先别答应，我来统一对接更合适'","'做好本职工作才是正事，不要分心'"],
+ scores:[0,1,2,2],dims:["c","b","c","b"],types:["MPT","ATX","SHT","SHT"]},
+{tp:"feel",scene:"你开始发现做任何决定前都要先等领导确认",q:"回想这个习惯怎么来的：",quote:false,
+ opts:["公司要求重要事项要提前汇报，正常流程","'有一次自己做主，被批得很惨，之后不敢了'","'他的标准一直在变，跟着跑怕跑错方向'","说不清，就是慢慢不敢做主了"],
+ scores:[0,2,3,2],dims:["b","d","i","d"],types:["MPT","VBC","SHT","VBC"]},
+{tp:"verbal",scene:"你向领导提出希望讨论一下职业发展",q:"领导说：",quote:true,
+ opts:["'来，坐下聊，你怎么想的？'","'先把当下的工作做好，发展以后再说'","'你现在的问题是基础不扎实，谈发展有点早'","'你觉得现在的状态，市场上还有更好的机会给你吗？'"],
+ scores:[0,1,2,3],dims:["d","b","d","d"],types:["MPT","ATX","VBC","VBC"]},
+{tp:"behavior",scene:"你正常下班，没有加班",q:"领导的后续行动是：",quote:false,
+ opts:["完全没有反应","总在你要离开时发来消息说'有件事要聊'","绩效评语里出现了'工作投入度需要提升'","你发现组里有人在默默记录大家的上下班时间"],
+ scores:[0,2,2,3],dims:["b","b","b","b"],types:["MPT","ATX","ATX","DCR"]},
+{tp:"verbal",scene:"你在会上反驳了领导的判断，后来被证明你是对的",q:"领导事后说：",quote:true,
+ opts:["'你说得对，这次你判断准确'","'方向大体是这样，但执行上还是要注意……'（模糊带过）","'你们年轻人有想法，但很多东西不是表面那么简单'","什么都没说，但开始在会上不给你发言机会"],
+ scores:[0,1,2,3],dims:["i","i","d","i"],types:["MPT","SHT","VBC","DCR"]},
+{tp:"behavior",scene:"部门KPI没完成，领导开始对外解释原因",q:"他的做法是：",quote:false,
+ opts:["说明整体原因，不指向某一个人","用'执行层面有些问题'模糊带过","在不同场合多次提到你负责的那个模块","开始对外讲述一个'某某人拖累了团队'的版本"],
+ scores:[0,1,2,3],dims:["c","c","c","c"],types:["MPT","MPT","SGM","SGM"]},
+{tp:"verbal",scene:"你发现同组同事A和B之间关系变得紧张",q:"追溯原因，你发现：",quote:false,
+ opts:["是正常工作摩擦，领导没有介入","领导分别和他们说了对方的'问题'","领导给A和B设置了互相竞争的考核目标","A告诉你：'领导说你在背后说了他的坏话'（你没说过）"],
+ scores:[0,2,3,3],dims:["i","i","i","i"],types:["MPT","DCR","DCR","DCR"]},
+{tp:"feel",scene:"你发现自己和同事的关系开始变得疏远和猜疑",q:"你认为原因是：",quote:false,
+ opts:["可能是工作太忙，大家自然疏远了","领导有时候会传话，让你不太确定同事对你的看法","你开始觉得讲心里话不安全，因为不知道会传到哪里","你们之间有隔阂，但追不到源头，只是感觉气氛变了"],
+ scores:[0,1,2,3],dims:["i","i","i","i"],types:["MPT","DCR","DCR","DCR"]},
+{tp:"verbal",scene:"你提出离职，领导试图挽留你",q:"他说的话是：",quote:true,
+ opts:["'我们认真谈一谈，你有什么具体诉求？'","'你是不是最近有情绪？缓一缓再做决定'","'走了可以，你知道你现在出去能拿多少吗？'","'我对你不薄，你现在要走，有没有想过我？有没有想过团队？'"],
+ scores:[0,1,2,3],dims:["i","i","d","e"],types:["MPT","SHT","VBC","EMB"]},
+{tp:"feel",scene:"面对领导说'我对你不薄，这点要求你不答应吗？'",q:"你当时的感受是：",quote:false,
+ opts:["觉得他说得有道理，确实受了照顾","有点为难，但知道这是他的立场不是命令","感到很大的心理压力，难以拒绝","莫名产生了愧疚感，即使你知道自己没有做错什么"],
+ scores:[0,1,2,3],dims:["e","e","e","e"],types:["MPT","EMB","EMB","EMB"]},
+{tp:"behavior",scene:"你在不知情的情况下，被从一个重要项目的群里移除",q:"领导的解释是：",quote:false,
+ opts:["主动告知你，并说明分工调整的原因","在你询问时说'简化沟通链路，不用你跟进了'","没有解释，若无其事","那个项目的功劳后来全部归到了另一个同事名下"],
+ scores:[0,1,2,3],dims:["c","c","i","c"],types:["MPT","SHT","DCR","SHT"]},
+{tp:"feel",scene:"你花了一整晚优化方案，发给领导后没有任何回应",q:"你的感受是：",quote:false,
+ opts:["'可能他还没看，等一等'","'有点沮丧，但习惯了'","'开始怀疑这份工作值不值得我这么拼'","'不知道做出来有没有意义，感觉越来越麻木了'"],
+ scores:[0,1,2,3],dims:["d","d","d","d"],types:["MPT","ATX","VBC","SHT"]},
+{tp:"verbal",scene:"你发现自己总是被分配最繁重、最边缘的任务",q:"当你提出这个问题时，领导说：",quote:true,
+ opts:["'你说得有道理，我来重新平衡一下分配'","'你现在的阶段就是要多做基础工作'","'其实这些任务很重要，只是没那么显眼而已'","'你觉得自己的能力配得上那些核心项目吗？'"],
+ scores:[0,1,2,3],dims:["c","b","c","d"],types:["MPT","ATX","SHT","VBC"]},
+{tp:"feel",scene:"有外部机会找到你（猎头/朋友内推），你很心动",q:"在告诉领导之前，你的心理状态是：",quote:false,
+ opts:["正常心态，是好机会就去争取","'有点紧张，不知道他的反应'","'非常纠结，担心他之后给你穿小鞋'","'根本不敢提，万一他知道了……'"],
+ scores:[0,1,2,3],dims:["b","e","i","i"],types:["MPT","ATX","DCR","FTC"]},
+{tp:"verbal",scene:"领导不知情的情况下，外部合作方当面夸了你",q:"当天领导对你说：",quote:true,
+ opts:["'听说他们觉得你做得不错，干得好'","'做好本职工作就行，不用太在意外人的评价'","'以后这类外部沟通要注意，别让人觉得你个人能力超强，忽略了团队'","什么都没说，但那天态度明显冷了"],
+ scores:[0,1,3,2],dims:["c","b","e","i"],types:["MPT","ATX","SCC","SCC"]},
+{tp:"feel",scene:"此刻回想这段工作关系，你的状态变化是",q:"",quote:false,
+ opts:["'有成长有摩擦，整体正常'","'比刚入职时更小心翼翼了，更不自信了'","'我已经不太记得我原来对自己的判断是什么感觉了'","'不知道什么时候开始，做很多事前先想的是他会不会满意'"],
+ scores:[0,1,2,3],dims:["d","d","d","d"],types:["MPT","VBC","VBC","FTC"]},
+{tp:"verbal",scene:"你终于鼓起勇气提出涨薪",q:"领导说：",quote:true,
+ opts:["'你来说说你的理由，我们对齐一下'","'现在时机不太成熟，再等等'","'你觉得你目前的表现配得上这个要求吗？'","'你看看你身边的人，谁比你做得差但薪资更高了？'"],
+ scores:[0,1,3,2],dims:["d","d","d","d"],types:["MPT","ATX","VBC","VBC"]},
+{tp:"feel",scene:"当有人真诚夸你做得好时",q:"你的第一反应是：",quote:false,
+ opts:["感谢，心里高兴","'有点不习惯，不知道怎么接'","'内心第一反应是：等他知道了又会有意见'","'觉得自己不配，或者觉得对方只是在客套'"],
+ scores:[0,1,2,3],dims:["d","d","d","d"],types:["MPT","ATX","VBC","FTC"]},
+{tp:"verbal",scene:"你对某件工作提出了不同意见",q:"领导的话是：",quote:true,
+ opts:["'说说看，你是怎么想的？'","'我这样做是有原因的，你还不了解全貌'","'你只看到了表面，以你现在的层次理解不了'","'你总是这样，喜欢质疑，团队协作能力要加强'"],
+ scores:[0,1,2,3],dims:["b","i","d","e"],types:["MPT","SHT","VBC","SGM"]},
+{tp:"behavior",scene:"你意识到自己已经很久没有主动向外分享自己工作上的成就",q:"原因是：",quote:false,
+ opts:["工作太忙，没时间经营人设","'不知道从什么时候起，说出去会觉得尴尬'","'每次说好消息他总来一句但是……后来就不想说了'","'感觉自己没什么值得说的，可能真的不太行'"],
+ scores:[0,1,2,3],dims:["c","d","e","d"],types:["MPT","SCC","VBC","FTC"]},
+{tp:"verbal",scene:"这段工作关系接近尾声，你听到领导对外评价你",q:"他说的是：",quote:true,
+ opts:["客观描述了你的能力和贡献","'能力是有，但太难管，个人主义太重'","'其实我一直在培养他/她，可惜走错方向了'","'这个人吧……思路有局限，格局也不够大'"],
+ scores:[0,2,3,3],dims:["d","e","i","d"],types:["MPT","SGM","FTC","VBC"]},
+{tp:"feel",scene:"回想整段关系，你对「信任」这件事的感受是",q:"",quote:false,
+ opts:["'还好，有摩擦但基本信任还在'","'我开始不确定他说的话哪些是真的'","'我已经不太愿意在他面前展示真实状态了'","'我甚至开始怀疑自己的感受——也许是我太敏感了？'"],
+ scores:[0,1,2,3],dims:["i","i","i","d"],types:["MPT","SHT","DCR","FTC"]},
+
+// ── 补充题：增强 FTC / EMB / SGM / SCC 的信号 ──
+{tp:"feel",scene:"你开始习惯性地在脑子里「预演」和他的对话",q:"你预演的目的是：",quote:false,
+ opts:["想好怎么清晰表达自己的想法","想好怎么说才不会让他不高兴","想好怎么说才不会被否定或当众批评","不知道，就是会下意识地演一遍，已经成习惯了"],
+ scores:[0,2,3,3],dims:["d","e","e","d"],types:["MPT","EMB","VBC","FTC"]},
+
+{tp:"verbal",scene:"你鼓起勇气提出了一个工作上的合理诉求",q:"他的第一反应是：",quote:true,
+ opts:["认真听完，给出具体回应","'你现在的条件还不够支撑这个要求'","'你看看别人，谁也没提这个'","'你是不是觉得我亏待你了？'"],
+ scores:[0,2,2,3],dims:["d","d","d","e"],types:["MPT","VBC","DCR","EMB"]},
+
+{tp:"feel",scene:"你在团队里出了一个责任不完全在你的问题",q:"最后的结果是：",quote:false,
+ opts:["责任被合理分析，你承担了你那份","整体被模糊带过，没有明确的责任归属","你被要求写说明，其他涉及方没有被要求","这件事之后，你发现团队对你的态度有了微妙变化"],
+ scores:[0,1,2,3],dims:["c","c","c","i"],types:["MPT","MPT","SGM","SGM"]},
+
+{tp:"verbal",scene:"你在一次重要会议上表现出色，获得了全场认可",q:"会后领导找你单独说：",quote:true,
+ opts:["'今天表现很好，继续保持'","'下次要注意，别让人觉得你在抢风头'","'客户是看在我们整个团队的面子上'","没有找你，但接下来一周对你的态度明显冷淡"],
+ scores:[0,3,2,3],dims:["c","e","c","d"],types:["MPT","SCC","SHT","SCC"]},
+
+{tp:"feel",scene:"你意识到自己在和同事交流时开始「过滤」信息",q:"你过滤的原因是：",quote:false,
+ opts:["保持专业，有些事不适合职场聊","不确定说了会不会传到领导那里","曾经有一次说了真实想法，之后出现了后果","说不清，就是觉得少说少错，多说多错"],
+ scores:[0,2,3,2],dims:["i","i","i","i"],types:["MPT","DCR","DCR","FTC"]},
+
+{tp:"verbal",scene:"你承受了很大压力，忍不住在领导面前表现出了情绪",q:"他的回应是：",quote:true,
+ opts:["关心地问你怎么了，愿意倾听","'职场里情绪化是不专业的表现'","'你看看你现在的状态，我怎么放心把事情交给你'","'我也很难，大家都不容易，你得撑住'"],
+ scores:[0,2,3,2],dims:["e","e","e","e"],types:["MPT","VBC","SGM","EMB"]},
+
+{tp:"feel",scene:"有人问你「你在这份工作里快乐吗」",q:"你的第一反应是：",quote:false,
+ opts:["认真想了想，觉得还行","不知道怎么回答，因为已经不太记得快不快乐是什么感觉了","「快乐」这个词感觉和工作不在一个维度上，说不清","想说「还好」，但想起来又觉得有点说不下去"],
+ scores:[0,2,3,2],dims:["d","d","d","d"],types:["MPT","FTC","FTC","FTC"]},
+
+{tp:"behavior",scene:"你的一个重要项目在没有提前告知你的情况下被取消或大幅调整",q:"领导对你的解释是：",quote:false,
+ opts:["提前找你谈，说明原因并听取你的想法","事后告知，说'上面的决定，我也没办法'","以其他人的名义转告你，自己没有正面说明","没有任何解释，若无其事地推进其他安排"],
+ scores:[0,1,2,3],dims:["i","i","i","i"],types:["MPT","ATX","DCR","FTC"]}
+];
+
+const Types={
+  FTC:{name:"全谱操控者",code:"FTC · FULL CONTROL",
+    intent:"让你不敢离开，也不敢留下来反抗。三条线同时推进：语言让你失去自我判断，行为切断你的职业出路，情感让你把服从合理化为感恩。",
+    mechanisms:["每次对话结束后你都感觉少了点什么，但说不清是什么","你的成果最终归属于他或「团队」，你的名字消失了","你开始用他的标准评价自己，那些标准从来没有被说清楚","你不敢在他不知情的情况下做任何决定，甚至开始觉得这是正常的"],
+    quote:"「我做什么好像都不对，又说不清哪里不对」",
+    stateQ:"你还记得一年前你对自己的判断吗？",
+    traps:[
+      {t:"现实感知替换",d:"他持续否定你的感知——「你想太多了」「哪有这回事」——直到你开始不相信自己的眼睛。这是煤气灯效应的核心。"},
+      {t:"孤立执行",d:"你被逐渐从能验证你判断的人那里隔离开来，只剩下他是你唯一的信息来源和评价标准。"},
+      {t:"间歇性强化",d:"偶尔的认可让你觉得「只要努力就能被认可」，这种不规律的奖励会产生强烈的心理依附，让你无法离开。"},
+    ],
+    scripts:[
+      {scene:"当他说「你太敏感了」时",s:"我理解你这么觉得，但我需要一点时间想想这件事，我们等我想清楚了再聊。"},
+      {scene:"当他否定你刚发生的经历时",s:"我不确定我们对这件事的记忆一样，我可以发一下我当时的记录给你看吗？"},
+      {scene:"当你感到困惑不知道问题在哪时",s:"（对自己说）我现在的困惑感，是信息不足导致的，还是有人在让我困惑？"},
+    ],
+    actions:[
+      {t:"建立「现实校准人」",d:"找一个完全在他圈子之外的人，定期和他们同步你的感受，看看他们觉得你的描述是否正常。"},
+      {t:"时间戳记录法",d:"用文字或语音记录每次重要事件的经过，包括时间、原话、你当时的感受。防止你的记忆被替换。"},
+    ],
+    exitNow:"开始重建与他圈子之外的人的联系，任何一个都行，这是打破孤立的第一步。",
+    exitLong:"这种关系对自我认知的损伤需要时间恢复，离开之后给自己至少三个月不要立即做重大决策。"},
+
+  VBC:{name:"言语刀锋型",code:"VBC · VERBAL BLADE",
+    intent:"用模糊的标准让你永远处于「不够好」的状态。他不需要骂你——让你自己内化批评，自己完成打压，效果比直接攻击更持久，因为你会以为那是你自己的声音。",
+    mechanisms:["用一句话把你打回去，但听起来是「善意提醒」","标准会随着你的进步而提高，让你永远追不上","当众指出你的问题，让你在他人面前无处遁形","让你的自我评价和他对你的评价之间没有差距"],
+    quote:"「被骂了一顿，却觉得他说得好有道理」",
+    stateQ:"你现在的自我批评声音，有多少是他的？",
+    traps:[
+      {t:"「善意提醒」陷阱",d:"他的批评总是包装成关心你的话，让你无法反驳，也无法拒绝接受。识别信号：批评后你感到自我怀疑而非改进动力。"},
+      {t:"移动标准陷阱",d:"你做到了他之前要求的，他立刻提出新的更高标准。这不是期望，是一套永远让你追不上的系统。"},
+      {t:"公开羞辱循环",d:"当众批评让你感到羞耻，羞耻感让你更加顺从，顺从让他认为这个方式有效，循环开始。"},
+    ],
+    scripts:[
+      {scene:"当他当众批评你时",s:"谢谢你的反馈，这个问题我需要一点时间消化，我们方便单独聊聊具体怎么改进吗？"},
+      {scene:"当他说「你应该早就知道」时",s:"你说得对，这里我确实没做好。你能帮我梳理一下你期望的标准是什么吗，这样我能对齐。"},
+      {scene:"当他在会议上否定你的想法时",s:"我理解你有不同的判断，我能把我的逻辑写下来发给你看吗？如果有问题我想了解具体是哪里。"},
+    ],
+    actions:[
+      {t:"建立「批评记录本」",d:"记录每次被批评的内容、场合、在场人员。三个月后你会看到模式：是批评工作，还是在系统性打击你的自信？"},
+      {t:"留存外部认可证据",d:"客户好评、跨部门认可、数据结果——这些是你脱离他的评价体系时的锚点，用事实对抗模糊的否定。"},
+    ],
+    exitNow:"停止在他面前展示「软肋」，减少情绪暴露，增加工作可见度的其他渠道。",
+    exitLong:"用这段关系里的逆境作为你下一份工作面试故事的素材——「在高压环境下如何保持判断力」。"},
+
+  SGM:{name:"替罪羊制造者",code:"SGM · SCAPEGOAT MAKER",
+    intent:"把他的管理失误转移给你承担，同时借助团队舆论建立对你的负面共识，让你在失去盟友的情况下无力反抗，而他不需要做任何显眼的坏事。",
+    mechanisms:["出了问题，被提名的第一个总是你负责的那个细节","他会在不同场合重复「某某拖累了团队」的版本","你的功劳和失误账目从来不对等","团队里开始有人戒备你，但你不知道发生了什么"],
+    quote:"「就知道是我的问题，但好像又说不清哪里是我的」",
+    stateQ:"你在这个团队里还有人会站在你那边说话吗？",
+    traps:[
+      {t:"预防性道歉陷阱",d:"你习惯在被指责前先道歉，这让你在不该承担责任的时候主动接过了锅。"},
+      {t:"舆论先行陷阱",d:"他在你还没有机会解释前，已经在团队中形成了「是你的问题」的印象。"},
+      {t:"选择性记忆陷阱",d:"出了问题他记得你的细节，做对了他记得的是「团队」。这种不对等的记忆是系统性的，不是偶然。"},
+    ],
+    scripts:[
+      {scene:"当他在会议上把问题归因到你时",s:"我理解你对这个结果有顾虑，我能说明一下我负责的部分吗？同时想确认一下整体决策链是否也在复盘范围内。"},
+      {scene:"当有人说领导提到了你的不好时",s:"谢谢你告诉我，你知道是什么具体场景吗？我想直接和他确认一下是否有误解。"},
+      {scene:"当你被要求为不在你职责内的事道歉时",s:"我想负责任地处理这件事，能先确认一下这个范围是属于我来承担的吗？"},
+    ],
+    actions:[
+      {t:"任务范围文件化",d:"每次任务开始时发一封确认邮件：「我理解我负责的是A、B，C由XX跟进，请确认。」这不是甩锅，是保护自己。"},
+      {t:"成果归因记录",d:"用截图和时间戳保存你做出贡献的证据，不是为了炫耀，是为了在被甩锅时有事实可以陈述。"},
+    ],
+    exitNow:"停止预防性道歉，改成「我来看一下这个问题的来源」，把责任归因从情绪反应变成事实调查。",
+    exitLong:"你需要的不只是离开这段关系，还需要重建一个「我不需要为所有事道歉」的心理默认值。"},
+
+  SHT:{name:"系统围猎者",code:"SHT · SYSTEM HUNT",
+    intent:"通过结构性安排让你的职业资源不断向他转移，功劳、人脉、机会全部经他的手再分配。他不需要骂你，只要你产出，他来归因，这个游戏你在离职那天才会看清楚。",
+    mechanisms:["你的成果以「团队」或他的名义对外呈现","其他部门有意合作的机会被他截走「统一对接」","你被移出重要会议群，被告知「简化沟通」","你在公司内部的可见度随时间递减，不是增加"],
+    quote:"「没有一句骂人的话，但我什么都没了」",
+    stateQ:"这两年你主导的成果里，有几个是和你的名字绑定的？",
+    traps:[
+      {t:"隐形损失陷阱",d:"因为没有明显的言语攻击，你很难判断是否真的有问题在发生，等你意识到的时候已经失去了很多。"},
+      {t:"「为你好」包装",d:"截走机会被描述为「减轻你的负担」，剥夺可见度被说成是「低调做人」，听起来合理，但效果是一样的。"},
+      {t:"替代感恩",d:"他偶尔给你一点资源，让你产生感激，感激阻止了你看清楚整体的资源流向。"},
+    ],
+    scripts:[
+      {scene:"当你发现自己被移出重要群时",s:"我注意到我不在这个群里了，能跟我说明一下是分工调整吗？我想确认一下我跟进的边界。"},
+      {scene:"当你的成果被以「团队」名义汇报时",s:"我有几个具体的点想在汇报里体现出来，我可以发一个说明给你参考吗？"},
+      {scene:"当外部合作机会被他截走时",s:"我之前和XX有过直接沟通，我想继续保持那个渠道，有需要我来汇总同步给你就好。"},
+    ],
+    actions:[
+      {t:"可见度主动管理",d:"不依赖领导作为你的唯一曝光渠道，寻找对外分享、跨团队合作、行业社群等他触及不到的渠道。"},
+      {t:"贡献历史文档",d:"用工作日志或周报记录你每周具体做了什么、产出了什么。这份记录是你的，和他无关。"},
+    ],
+    exitNow:"建立至少三条不经过他的职业可见度渠道，从今天开始。",
+    exitLong:"你在这段关系里积累的实际能力是你的，但外部认知需要重建。给自己六个月的主动曝光期。"},
+
+  DCR:{name:"分化统治者",code:"DCR · DIVIDE & RULE",
+    intent:"在团队内部制造信息差和猜疑，让每个人只能单独向他争取资源，无法形成合力。一个相互信任的团队对他是威胁，分裂是他维持掌控的方式。",
+    mechanisms:["分别向不同人描述对方的「问题」","给团队成员设置互相竞争而非互相协作的考核结构","你说的话可能以不同版本出现在其他人面前","你们之间有隔阂，但追不到任何具体的源头"],
+    quote:"「不知道为什么，我开始不信任身边的同事了」",
+    stateQ:"你在团队里说的话，有几成会原封不动地停留在那段对话里？",
+    traps:[
+      {t:"二手信息陷阱",d:"所有关于同事的信息都经过他的转述，你对同事的判断建立在他选择告诉你的版本上。"},
+      {t:"竞争框架植入",d:"他让你感觉和同事在竞争资源，而不是协作产出，这让你把盟友变成了对手。"},
+      {t:"秘密感绑定",d:"他「只告诉你」某些信息，让你产生被信任感，但这其实是在让你配合他的信息管控。"},
+    ],
+    scripts:[
+      {scene:"当有人说「XX说了你的坏话」时",s:"谢谢你告诉我，我打算直接和XX确认一下，避免误解。"},
+      {scene:"当你感觉和某个同事关系变僵时",s:"我感觉最近我们之间有些距离，有没有什么我做的不到位的地方？"},
+      {scene:"当他让你「不要和XX太亲近」时",s:"我明白，我会注意工作分寸的。（然后该联系还是联系。）"},
+    ],
+    actions:[
+      {t:"直接沟通渠道",d:"和核心同事建立不经过领导的直接联系，不需要绕过他，只需要不依赖他作为唯一中转。"},
+      {t:"信息来源多元化",d:"对领导传达的「同事说了什么」保持存疑，重要的事直接向当事人核实，不通过他转述。"},
+    ],
+    exitNow:"主动约一个你有距离感的同事直接沟通，不经过任何中间人，这是打破分化的最快方式。",
+    exitLong:"这段经历会让你在下一段团队关系中过于谨慎，注意区分「这个人真的不可信」和「我还没走出上段关系的阴影」。"},
+
+  SCC:{name:"隐性竞争者",code:"SCC · SHADOW COMPETE",
+    intent:"你的成长触发了他的威胁感。他需要你留在他能掌控的高度以下，不是因为你不好，而是因为你太好了。你越优秀，他的动作越明显，但永远不会说清楚原因。",
+    mechanisms:["你表现出色时，他的态度反而变冷","外部对你的好评，被他以「团队成果」或「勿出风头」稀释","你被刻意排除在能提升可见度的机会之外","他会在你成果最好的时候找到理由调整你的角色"],
+    quote:"「我做得越好，他对我越冷，我以为是自己的问题」",
+    stateQ:"你有没有为了让他舒服，而主动压低过自己的表现？",
+    traps:[
+      {t:"自我降级陷阱",d:"为了维持关系的稳定，你开始主动压低自己的表现，甚至不自知地在会议上少说话、在成果上不邀功。"},
+      {t:"「不认可」误判",d:"他的冷淡让你以为是自己做得不够好，于是你更努力，他更冷淡，你更困惑，循环继续。"},
+      {t:"机会自我过滤",d:"你开始自动回避那些「可能让他不舒服」的机会，在他意识到威胁之前就先替他挡住了你的成长。"},
+    ],
+    scripts:[
+      {scene:"当他在你表现出色后态度变冷时",s:"（对自己说）他的态度和我做得好不好是两件事，我不需要用他的情绪来校准我的表现。"},
+      {scene:"当外部好评被他稀释为团队成果时",s:"谢谢（对外部合作方），这个项目里我负责了XX部分，很高兴产出了价值。"},
+      {scene:"当你想参与某个高曝光机会时",s:"我想参与这个，我可以负责XX部分，这对我是一个很好的成长机会。（直接申请，不要等他分配）"},
+    ],
+    actions:[
+      {t:"表现与情绪分离记录",d:"记录「我什么时候做得好，他什么时候态度变冷」，看看这两个时间线的相关性有多强。"},
+      {t:"外部认可来源建立",d:"主动积累他圈子之外的认可：客户反馈、跨团队评价、行业活动参与，这些是你不需要他点头的证明。"},
+    ],
+    exitNow:"找出一件你已经在「主动回避」的成长机会，重新评估它和他的情绪有没有关系。",
+    exitLong:"你的职业本能可能已经部分校准到「不能比领导强」，这需要在新环境里有意识地解除。"},
+
+  EMB:{name:"情感勒索者",code:"EMB · EMOTIONAL BLACKMAIL",
+    intent:"他知道直接命令会引起反抗，所以用情感债务代替命令。「我对你不薄」这句话不是感慨，是一张需要你签字的账单，让你用亏欠感自我约束。",
+    mechanisms:["在你想拒绝的时候，他会提起他为你付出了什么","「你要走，有没有想过我？」这不是问题，这是施压","愧疚感在你心里滋长，即使你知道自己没做错","你开口说不之前，要先在心里算一遍情分的账"],
+    quote:"「我明知道可以拒绝，但就是开不了口」",
+    stateQ:"你上一次说「不」是什么时候？说出口之前心里是什么感受？",
+    traps:[
+      {t:"债务感放大陷阱",d:"他擅长在你最脆弱、最感激的时候强化「我对你多好」的印象，让你的情感债务感远超实际。"},
+      {t:"「不感恩」标签威胁",d:"一旦你拒绝或质疑，你会感觉自己是忘恩负义的那个人，哪怕你的拒绝完全合理。"},
+      {t:"边界渐进侵蚀",d:"他的要求从小的、合理的开始，每次你答应了，下一次边界就再推进一点，你很难找到那个「变成问题」的时间点。"},
+    ],
+    scripts:[
+      {scene:"当他说「我对你不薄，这点要求」时",s:"我很感激你之前的支持，这件具体的事我没办法做到，但我可以（给一个你实际能提供的替代方案）。"},
+      {scene:"当他说「你要走，有没有想过我」时",s:"我知道这个决定对团队有影响，我会尽力做好交接。（把话题拉回职业领域，不进入情感债务的逻辑。）"},
+      {scene:"当你感到愧疚但说不清为什么时",s:"（自问）我现在的愧疚感，是因为我真的做错了什么，还是因为我拒绝了他的要求？"},
+    ],
+    actions:[
+      {t:"情感账目清单",d:"把「他为你做的事」和「职业雇用关系里双方正常应尽的责任」分开列，看看他的「付出」里有多少是本来就该做的。"},
+      {t:"拒绝练习日记",d:"从一件小事开始练习拒绝，记录你说「不」之前、之后的感受变化，观察愧疚感是否随时间减轻。"},
+    ],
+    exitNow:"区分「感谢他的帮助」和「因此必须答应他的要求」，这是两件可以分开的事，从今天开始练习。",
+    exitLong:"在下一段职场关系里注意，被领导「特别照顾」的感觉，有时候是好的开始，有时候是新一轮债务积累的开始。"},
+
+  ATX:{name:"焦虑传导者",code:"ATX · ANXIETY TRANSFER",
+    intent:"他的焦虑需要一个出口，而你就在旁边。这不一定是蓄意的，但代价完全由你承担。关系有改善空间，但前提是你先建立边界，停止把他的情绪当成你要解决的问题。",
+    mechanisms:["他一焦虑，你的工作状态就被带走","深夜发来的消息让你觉得「不回就是不负责」","他的标准在情绪好坏之间摇摆，让你无所适从","你花了大量精力管理他的情绪，而不是做自己的工作"],
+    quote:"「他不是坏人，但在他身边我喘不过来气」",
+    stateQ:"你有多少工作时间是在管理他的焦虑，而不是你自己的事？",
+    traps:[
+      {t:"「他很不容易」合理化",d:"你理解他的压力来源，所以总在替他的行为找理由，让自己更难感知到边界被侵蚀。"},
+      {t:"紧急感感染",d:"他的焦虑通过语气、时机、频率传染给你，让你也进入持续紧张的状态，即使当下没有真正的危机。"},
+      {t:"安抚责任内化",d:"你开始把「让他不焦虑」当成你的工作职责，这不在你的工作描述里，但你在投入真实的精力和情绪。"},
+    ],
+    scripts:[
+      {scene:"当他在非工作时间持续发消息时",s:"我看到了，明天早上我第一件事处理，如果今晚有真正紧急的事需要我配合，你告诉我。（然后放下手机。）"},
+      {scene:"当他在情绪化时布置任务时",s:"我先记下来，等你有空的时候我们确认一下优先级，这样我能先做最重要的那个。"},
+      {scene:"当你感到莫名焦虑时",s:"（自问）我现在的焦虑，是有真实的事情需要我处理，还是我吸收了他的情绪状态？"},
+    ],
+    actions:[
+      {t:"「真正紧急」标准建立",d:"在心里建立判断标准：对业务有实质影响、且今天不处理明天会变更糟。其他的都可以排队。"},
+      {t:"精力分配记录",d:"记一周，你每天花了多少精力在「管理他的情绪」上，而不是实际产出。这个数字会让你看清楚代价。"},
+    ],
+    exitNow:"建立一条物理边界——非工作时间的消息，第二天早上统一回复，从今天开始执行。",
+    exitLong:"留意在新工作里是否仍然有「需要随时照顾领导情绪」的习惯，如果有，那是这段关系留下的，不是你本来的工作方式。"},
+
+  MPT:{name:"风格问题者",code:"MPT · MANAGE PROBLEM",
+    intent:"他可能不知道自己的某些行为让你不舒服。问题更多来自管理能力短板或沟通风格，而非蓄意的心理操控。这段关系有直接沟通改善的可能性。",
+    mechanisms:["沟通方式生硬，但没有明显打压意图","反馈不及时，让你感到被忽视","偶尔情绪化，但不构成持续施压","有边界问题，但尚未系统性地侵蚀你的空间"],
+    quote:"「有摩擦，有委屈，但好像又说不上哪里是大问题」",
+    stateQ:"如果你直接告诉他某个具体问题，你觉得他能听进去吗？",
+    traps:[
+      {t:"沉默成为默认",d:"你觉得问题不大，所以没有说，他不知道，问题就一直存在，双方都在用沉默维持一个不舒服的平衡。"},
+      {t:"「等他自己意识到」的等待",d:"他可能永远不会主动意识到，不是因为不在乎，而是他的盲点刚好在这里，需要你告诉他。"},
+      {t:"问题升级而非解决",d:"小的摩擦如果没有被处理，会在某个触发点突然爆发，让双方都感到意外，反而更难处理。"},
+    ],
+    scripts:[
+      {scene:"提出一个具体的沟通问题时",s:"我想跟你说一件事，关于我们的合作方式。不是在说谁的错，只是有个地方我感觉不太顺，我想看看能不能找到更好的方式。"},
+      {scene:"当你需要更清晰的反馈时",s:"我需要你帮我做一件事：下次我做得不对的时候，尽量私下告诉我，我会更容易接受和改进。"},
+      {scene:"当你不确定他的期望是什么时",s:"我想对齐一下你对这个的期望，你最看重的是什么？这样我能把资源放在最重要的地方。"},
+    ],
+    actions:[
+      {t:"沟通测试",d:"选一个具体的、小的问题，直接告诉他，看他的反应。这是判断关系是否有改善空间的最快方式。"},
+      {t:"期望文档化",d:"把你对工作边界、反馈方式、沟通频率的期望写下来，找一个合适的时机和他对齐，看看能否达成共识。"},
+    ],
+    exitNow:"选一个这周让你不舒服的具体行为，用「我需要xxx」的方式直接告诉他，看看反应。",
+    exitLong:"如果六个月内在你明确表达需求后没有任何改变，那就不是风格问题了——那是他选择不改变。届时你有新的信息来做下一步决定。"}
+};
+
+const dims={
+  e:{name:"情绪压制",clr:"#7B4FCF"},
+  d:{name:"自我怀疑",clr:"#4A90D9"},
+  c:{name:"功劳剥夺",clr:"#1A7A4A"},
+  b:{name:"边界侵蚀",clr:"#D9724A"},
+  i:{name:"信息操控",clr:"#8B1A6B"}
+};
+
+let cur=0,answers={},sel=null;
+
+function startQuiz(){
+  document.getElementById("s-home").classList.remove("active");
+  document.getElementById("s-quiz").classList.add("active");
+  renderQ();
+}
+
+function renderQ(){
+  const q=Qs[cur],tot=Qs.length;
+  document.getElementById("prog").style.width=Math.round(cur/tot*100)+"%";
+  document.getElementById("q-num").textContent=(cur+1)+" / "+Qs.length;
+  document.getElementById("q-scene").textContent=q.scene;
+  const qt=document.getElementById("q-text");
+  if(q.quote&&q.q){qt.innerHTML=q.q+'<span class="qt">…</span>';}
+  else{qt.textContent=q.q||"你的感受是？";}
+  const oc=document.getElementById("opts");oc.innerHTML="";
+  sel=answers[cur]!==undefined?answers[cur]:null;
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(sel===i?" sel":"");
+    b.textContent=o;
+    b.onclick=()=>{
+      sel=i;answers[cur]=i;
+      document.querySelectorAll(".opt").forEach((x,j)=>x.classList.toggle("sel",j===i));
+      setTimeout(()=>nextQ(),300);
+    };
+    oc.appendChild(b);
+  });
+}
+
+function nextQ(){
+  if(cur===Qs.length-1){calcResult();return;}
+  cur++;renderQ();
+}
+function prevQ(){if(cur>0){cur--;sel=answers[cur]!==undefined?answers[cur]:null;renderQ();}}
+
+function calcResult(){
+  const ds={e:0,d:0,c:0,b:0,i:0}, dm={e:0,d:0,c:0,b:0,i:0};
+  const tc={}, tcMax={};
+  Object.keys(Types).forEach(k=>{ tc[k]=0; tcMax[k]=0; });
+  let vS=0,vM=0, bS=0,bM=0, fS=0,fM=0;
+
+  Qs.forEach((q,qi)=>{
+    const mx = Math.max(...q.scores);
+    // dim max accumulation
+    q.dims.forEach((d,di)=>{ dm[d]=(dm[d]||0)+q.scores[di]; });
+    // verbal/behavior/feel max
+    if(q.tp==="verbal") vM+=mx;
+    else if(q.tp==="behavior") bM+=mx;
+    else fM+=mx;
+    // per-type max: for each option, add its score to that type's max pool
+    q.scores.forEach((s,si)=>{
+      const ty=q.types[si];
+      if(ty && tcMax[ty]!==undefined) tcMax[ty]+=s;
+    });
+    // actual score from user answer
+    if(answers[qi]!==undefined){
+      const s=q.scores[answers[qi]];
+      const d=q.dims[answers[qi]];
+      const ty=q.types[answers[qi]];
+      ds[d]=(ds[d]||0)+s;
+      if(q.tp==="verbal") vS+=s;
+      else if(q.tp==="behavior") bS+=s;
+      else fS+=s;
+      if(ty && tc[ty]!==undefined) tc[ty]+=s;
+    }
+  });
+
+  const vP=Math.round(vS/Math.max(vM,1)*100);
+  const bP=Math.round(bS/Math.max(bM,1)*100);
+  const fP=Math.round(fS/Math.max(fM,1)*100);
+  const ov=Math.round((vP+bP+fP)/3);
+
+  // 归一化排名：得分/最大可能得分，排除MPT
+  let best="MPT", bestPct=-1;
+  Object.keys(tc).forEach(k=>{
+    if(k==="MPT") return;
+    const maxV = tcMax[k]||1;
+    const pct = tc[k]/maxV;
+    if(pct>bestPct){ bestPct=pct; best=k; }
+  });
+  // 如果综合分低于35则输出MPT（基本正常）
+  if(ov<35) best="MPT";
+
+  showResult(Types[best],ds,dm,vP,bP,fP,ov);
+}
+
+function showResult(t,ds,dm,vP,bP,fP,ov){
+  document.getElementById("s-quiz").classList.remove("active");
+  document.getElementById("s-result").classList.add("active");
+
+  // 诊断一
+  let vc,vt,vs,vbg,vct;
+  if(ov>=60){
+    vc="yes";vt="被PUA了";vs="你描述的这些，不是太敏感。";
+    vbg="yes-bg";vct="根据你的回答，你正处于一段有明显操控性的工作关系中。这种关系会系统性地消耗你的心理资源和职业资本，持续时间越长代价越高。你感觉到的，是真实发生的。";
+  }else if(ov>=35){
+    vc="maybe";vt="疑似被PUA";vs="有些事情不太对，但还需要再看清楚。";
+    vbg="maybe-bg";vct="你描述的部分经历带有操控性行为的特征，但整体尚未形成系统性模式。可能是管理风格问题，也可能是早期阶段。持续关注，建立自己对这段关系的独立判断。";
+  }else{
+    vc="no";vt="暂时没有";vs="目前没有发现系统性操控的迹象。";
+    vbg="no-bg";vct="你描述的问题更多属于沟通风格差异或管理能力不足，尚未达到心理操控的程度。这不代表关系完全健康，但目前的核心矛盾不是PUA。";
+  }
+  document.getElementById("v-yn").textContent=vt;
+  document.getElementById("v-yn").className="verdict-yn "+vc;
+  document.getElementById("v-sentence").textContent=vs;
+  document.getElementById("v-confirm").innerHTML=`<div class="verdict-confirm ${vbg}">${vct}</div>`;
+  const cfill=document.getElementById("v-conf-fill");
+  cfill.style.width=ov+"%";
+  cfill.style.background=ov>=60?"var(--rose)":ov>=35?"var(--amber)":"var(--green)";
+  document.getElementById("v-conf-pct").textContent=ov+"%";
+
+  // 诊断二：共鸣句
+  document.getElementById("resonance-block").innerHTML=`
+    <div class="res-quote">"${t.quote.replace(/「|」/g,'')}"</div>
+    <div class="res-sub">// 你有没有这种感觉</div>`;
+
+  // 诊断二：行为维度
+  const allB=[
+    {dim:"e",pct:dm.e?Math.round((ds.e||0)/dm.e*100):0,name:"情绪压制",clr:"#7B4FCF",desc:"通过持续制造情绪不安全感，让你处于防御状态，消耗你清晰思考的资源。"},
+    {dim:"d",pct:dm.d?Math.round((ds.d||0)/dm.d*100):0,name:"自我怀疑诱导",clr:"#4A90D9",desc:"用模糊标准和持续否定，让你逐渐用他的眼光评价自己，而不是你原本的判断。"},
+    {dim:"c",pct:dm.c?Math.round((ds.c||0)/dm.c*100):0,name:"功劳剥夺",clr:"#1A7A4A",desc:"你的工作成果被归入「我们」或「他」的名下，你的职业可见度被系统性压低。"},
+    {dim:"b",pct:dm.b?Math.round((ds.b||0)/dm.b*100):0,name:"边界侵蚀",clr:"#D9724A",desc:"私人时间和心理空间被持续蚕食，让你随时处于待命状态，无法真正脱离这段关系。"},
+    {dim:"i",pct:dm.i?Math.round((ds.i||0)/dm.i*100):0,name:"信息操控",clr:"#8B1A6B",desc:"信息不对称被有意维持，你只能获得他选择让你看到的内容，判断力因此受限。"},
+  ];
+  const sorted=allB.sort((a,b)=>b.pct-a.pct);
+  const toShow=sorted.filter(b=>b.pct>=20).slice(0,4);
+  if(toShow.length<2)toShow.push(...sorted.slice(toShow.length,2));
+  document.getElementById("behaviors-grid").innerHTML=toShow.map(b=>{
+    const iv=b.pct>=70?"强烈":b.pct>=40?"明显":"存在";
+    return `<div class="bh-item">
+      <div class="bh-dot" style="background:${b.clr}"></div>
+      <div class="bh-text">
+        <div class="bh-name">${b.name}</div>
+        <div class="bh-desc">${b.desc}</div>
+        <div class="bh-level" style="color:${b.clr}">${iv} · ${b.pct}%</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  // 诊断三：意图
+  document.getElementById("intent-card").innerHTML=`
+    <div class="intent-eyebrow">// 他真正想要的</div>
+    <div class="intent-main">${t.intent}</div>
+    <div class="intent-mechs">${t.mechanisms.map(m=>`<div class="intent-mech">${m}</div>`).join("")}</div>`;
+
+  // 你现在的状态
+  document.getElementById("state-q").textContent=t.stateQ;
+  const si=[
+    {lbl:"自我判断",pct:Math.max(0,100-Math.round((ds.d||0)/(dm.d||1)*100)),clr:"#7B4FCF"},
+    {lbl:"边界感",pct:Math.max(0,100-Math.round((ds.b||0)/(dm.b||1)*100)),clr:"#D9724A"},
+    {lbl:"职业可见度",pct:Math.max(0,100-Math.round((ds.c||0)/(dm.c||1)*100)),clr:"#1A7A4A"},
+    {lbl:"信任感",pct:Math.max(0,100-Math.round((ds.i||0)/(dm.i||1)*100)),clr:"#8B1A6B"},
+  ];
+  document.getElementById("state-bars").innerHTML=si.map(s=>`
+    <div class="sb-row">
+      <div class="sb-lbl">${s.lbl}</div>
+      <div class="sb-track"><div class="sb-fill" style="width:${s.pct}%;background:${s.clr}"></div></div>
+      <div class="sb-pct">${s.pct}%</div>
+    </div>`).join("");
+
+  // 象限
+  renderQuadrant(t);
+
+  // 存储当前类型，供 goToPay 使用
+  window._currentType = t;
+  // 设置 CTA 区域类型名
+  const ctaEl = document.getElementById("cta-typename");
+  if(ctaEl) ctaEl.textContent = t.name;
+
+  // 直接渲染应对策略（不需要解锁）
+  renderCoping(t);
+
+  // 渲染完内容后，重置隐藏区块，再注册滚动监听
+  requestAnimationFrame(function(){
+    const cs = document.getElementById('coping-section');
+    const rc = document.getElementById('report-cta');
+    if(cs){ cs.style.opacity='0'; cs.style.transform='translateY(16px)'; }
+    if(rc){ rc.style.opacity='0'; rc.style.transform='translateY(16px)'; }
+    requestAnimationFrame(initReveal);
+  });
+
+  // 分享卡
+  document.getElementById("share-card").innerHTML=`
+    <div class="scard-typelbl">PUA手段确诊为</div>
+    <div class="scard-name">${t.name}</div>
+    <div class="scard-code">${t.code}</div>
+    <div class="scard-quote">${t.quote}</div>
+    <div class="scard-stats">
+      <div class="scard-stat"><span>${vP}%</span>语言</div>
+      <div class="scard-stat"><span>${bP}%</span>行为</div>
+      <div class="scard-stat"><span>${fP}%</span>感受</div>
+    </div>
+    <div class="scard-footer">被PUA了没？· 职场关系自查 · 2026 · 仅供娱乐参考</div>`;
+}
+
+function renderQuadrant(activeType){
+  const nodes=[
+    {k:"FTC",x:280,y:80,clr:"#5B44D2"},{k:"VBC",x:100,y:90,clr:"#2055A4"},
+    {k:"SGM",x:108,y:155,clr:"#8B2020"},{k:"SHT",x:368,y:98,clr:"#1D5F8A"},
+    {k:"DCR",x:375,y:162,clr:"#6B3FA8"},{k:"SCC",x:115,y:218,clr:"#1A7A4A"},
+    {k:"EMB",x:112,y:278,clr:"#C25A20"},{k:"ATX",x:355,y:248,clr:"#7A6020"},
+    {k:"MPT",x:228,y:280,clr:"#2D7A3A"}
+  ];
+  const cx=230,cy=170;
+  const defs=`<defs><marker id="qa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="rgba(91,68,210,.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`;
+  let svg=defs+`
+    <line x1="30" y1="${cy}" x2="430" y2="${cy}" stroke="rgba(91,68,210,.18)" stroke-width="1" marker-end="url(#qa)"/>
+    <line x1="${cx}" y1="16" x2="${cx}" y2="296" stroke="rgba(91,68,210,.18)" stroke-width="1" marker-end="url(#qa)"/>
+    <text font-size="9" fill="rgba(91,68,210,.5)" font-family="'Space Mono',monospace">
+      <tspan x="436" y="${cy+4}">行为</tspan><tspan x="8" y="${cy+4}">语言</tspan>
+      <tspan x="${cx+4}" y="13">蓄意</tspan><tspan x="${cx+4}" y="300">无意</tspan>
+    </text>`;
+  nodes.forEach(n=>{
+    const isActive=activeType.code.startsWith(n.k);
+    const r=isActive?22:14,op=isActive?1:0.4;
+    const nm=Types[n.k]?Types[n.k].name:"";
+    const shortNm=nm.length>4?nm.slice(0,4)+"…":nm;
+    svg+=`<g opacity="${op}"><circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${n.clr}"/>
+      <text font-size="${isActive?10:8}" font-weight="500" fill="#fff" text-anchor="middle" dominant-baseline="central" x="${n.x}" y="${n.y}">${shortNm}</text></g>`;
+    if(isActive)svg+=`<circle cx="${n.x}" cy="${n.y}" r="${r+6}" fill="none" stroke="${n.clr}" stroke-width="1.5" opacity="0.4"/>`;
+  });
+  document.getElementById("quad-svg").innerHTML=svg;
+}
+
+function renderCoping(t) {
+  const el = document.getElementById("coping-unlocked");
+  if(!el || !t) return;
+  const trapsHtml = (t.traps||[]).map((tr,i)=>`
+    <div class="trap-item">
+      <div class="trap-t">陷阱 ${i+1}｜${tr.t}</div>
+      <div class="trap-d">${tr.d}</div>
+    </div>`).join("");
+  const scriptsHtml = (t.scripts||[]).map(s=>`
+    <div class="script-item">
+      <div class="script-scene">// ${s.scene||s.label||""}</div>
+      <div class="script-text">"${s.s}"</div>
+    </div>`).join("");
+  const actionsHtml = (t.actions||[]).map((a,i)=>`
+    <div class="coping-item">
+      <div class="coping-num">可以做的事 ${i+1}</div>
+      <div class="coping-t">${a.t}</div>
+      <div class="coping-d">${a.d}</div>
+    </div>`).join("");
+  el.innerHTML=`
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 你最容易踩的陷阱</div>
+      ${trapsHtml}
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 遇到这些场景，你可以说</div>
+      ${scriptsHtml}
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 现在立刻可以做的两件事</div>
+      ${actionsHtml}
+    </div>
+    <div style="margin-bottom:6px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 短期 · 长期策略</div>
+      <div class="exit-item exit-now">
+        <div class="exit-lbl">现在能做的</div>
+        <div class="exit-d">${t.exitNow||""}</div>
+      </div>
+      <div class="exit-item exit-long">
+        <div class="exit-lbl">长期规划</div>
+        <div class="exit-d">${t.exitLong||""}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ── 滚动到底部才显示应对策略和报告入口 ──
+function initReveal() {
+  const targets = [
+    document.getElementById('coping-section'),
+    document.getElementById('report-cta')
+  ].filter(Boolean);
+  if (!targets.length) return;
+
+  // 先隐藏分割线（coping 和 cta 前面的 hr）
+  // 用 IntersectionObserver：进入视口时淡入
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  targets.forEach(t => obs.observe(t));
+}
+
+// ── 虎皮椒支付链接配置 ──
+// 注册虎皮椒后，将每个商品的支付链接填入下方
+const PAY_LINKS = {
+  single: {
+    FTC: 'https://pay.hupijiao.com/填入FTC商品ID',
+    VBC: 'https://pay.hupijiao.com/填入VBC商品ID',
+    SGM: 'https://pay.hupijiao.com/填入SGM商品ID',
+    SHT: 'https://pay.hupijiao.com/填入SHT商品ID',
+    DCR: 'https://pay.hupijiao.com/填入DCR商品ID',
+    SCC: 'https://pay.hupijiao.com/填入SCC商品ID',
+    EMB: 'https://pay.hupijiao.com/填入EMB商品ID',
+    ATX: 'https://pay.hupijiao.com/填入ATX商品ID',
+    MPT: 'https://pay.hupijiao.com/填入MPT商品ID',
+  },
+  bundle: 'https://pay.hupijiao.com/填入全套商品ID'
+};
+
+function goToPay(mode) {
+  const t = window._currentType;
+  if (!t) return;
+  const typeCode = t.code.split('·')[0].trim();
+  const email = (document.getElementById('email-input')||{}).value||'';
+  let url;
+  if (mode === 'bundle') {
+    url = PAY_LINKS.bundle;
+  } else {
+    url = PAY_LINKS.single[typeCode] || PAY_LINKS.bundle;
+  }
+  // 上线时：把 email 作为参数带入支付链接
+  // const fullUrl = url + (email ? '?email=' + encodeURIComponent(email) : '');
+  // window.location.href = fullUrl;
+  unlockCoping(); // 调试用，上线时替换为上面两行
+}
+
+function unlockCoping(){
+  // 模拟支付成功，实际部署时替换为支付回调
+  const t = window._currentType;
+  if(!t) return;
+  // 隐藏付费墙，显示内容
+  document.getElementById("paywall-wrap").style.display="none";
+  const unlocked = document.getElementById("coping-unlocked");
+  unlocked.style.display="block";
+  const trapsHtml = t.traps.map((tr,i)=>`
+    <div class="trap-item">
+      <div class="trap-t">陷阱 ${i+1}｜${tr.t}</div>
+      <div class="trap-d">${tr.d}</div>
+    </div>`).join("");
+  const scriptsHtml = t.scripts.map(s=>`
+    <div class="script-item">
+      <div class="script-scene">// ${s.scene}</div>
+      <div class="script-text">"${s.s}"</div>
+    </div>`).join("");
+  const actionsHtml = t.actions.map((a,i)=>`
+    <div class="coping-item">
+      <div class="coping-num">现在可以做的事 ${i+1}</div>
+      <div class="coping-t">${a.t}</div>
+      <div class="coping-d">${a.d}</div>
+    </div>`).join("");
+  unlocked.innerHTML=`
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 你最容易踩的陷阱</div>
+      ${trapsHtml}
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 遇到这些场景，你可以说</div>
+      ${scriptsHtml}
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 现在立刻可以做的两件事</div>
+      ${actionsHtml}
+    </div>
+    <div style="margin-bottom:6px;">
+      <div class="r-eyebrow" style="margin-bottom:10px;">// 短期 · 长期策略</div>
+      <div class="exit-item exit-now">
+        <div class="exit-lbl">现在能做的</div>
+        <div class="exit-d">${t.exitNow}</div>
+      </div>
+      <div class="exit-item exit-long">
+        <div class="exit-lbl">长期规划</div>
+        <div class="exit-d">${t.exitLong}</div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:10px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:10px;">以上内容仅供参考，不构成专业心理咨询建议</div>
+  `;
+}
+
+function restart(){
+  cur=0;answers={};sel=null;
+  document.getElementById("s-result").classList.remove("active");
+  document.getElementById("s-home").classList.add("active");
+}
+</script>
+</body>
+</html>
